@@ -39,7 +39,7 @@ class Tratament:
         # Adăugăm momentul administrării în lista istoric
         self.istoric.append(acum)
         # Logăm administrarea cu emoji și detalii
-        log(f"✅ {self.nume} ({self.doza}) administrat")
+        log(f"{self.nume} ({self.doza}) administrat")
 
 
 # Definim clasa Pacient pentru a reprezenta un pacient și tratamentele sale
@@ -51,30 +51,30 @@ class Pacient:
         # Inițializăm o listă goală pentru tratamentele pacientului
         self.tratamente = []
         # Logăm crearea unui nou pacient
-        log(f"👤 Pacient nou: {nume}")
+        log(f"Pacient nou: {nume}")
 
     # Metodă pentru a adăuga un tratament în lista pacientului
     def adauga_tratament(self, tratament):
         # Adăugăm obiectul Tratament în listă
         self.tratamente.append(tratament)
         # Logăm adăugarea tratamentului cu detalii
-        log(f"➕ {self.nume}: tratament adăugat - {tratament.nume} {tratament.doza}")
+        log(f"{self.nume}: tratament adăugat - {tratament.nume} {tratament.doza}")
 
     # Metodă pentru a afișa un raport cu toate tratamentele
     def raport(self):
         # Afișăm header-ul raportului cu numele pacientului
-        print(f"\n📊 Raport pentru {self.nume}:")
+        print(f"\n Raport pentru {self.nume}:")
         # Iterăm prin fiecare tratament din listă
         for t in self.tratamente:
             # Afișăm detaliile tratamentului: nume, doză, interval și numărul de administrări
-            print(f"  💊 {t.nume} | {t.doza} | la {t.interval_ore}h | {len(t.istoric)} administrări")
+            print(f"{t.nume} | {t.doza} | la {t.interval_ore}h | {len(t.istoric)} administrări")
 
 
 # ─── PROGRAM PRINCIPAL ───────────────────────────────────────────
 # Verificăm dacă scriptul este rulat direct 
 if __name__ == "__main__":
     # Afișăm titlul aplicației
-    print("🏥 ASISTENT MEDICAL\n")
+    print("ASISTENT MEDICAL\n")
     
     # Citim numele pacientului de la tastatură
     nume = input("Numele pacientului: ")
@@ -128,6 +128,6 @@ if __name__ == "__main__":
         # Dacă utilizatorul alege opțiunea 3 (ieșire)
         elif opt == "3":
             # Logăm închiderea sesiunii
-            log(f"👋 Sesiune închisă pentru {pacient.nume}")
+            log(f"Sesiune închisă pentru {pacient.nume}")
             # Ieșim din bucla meniului principal
             break
